@@ -1,17 +1,15 @@
-import React ,{useState,useMemo} from 'react'
+import React,{useState,useRef} from 'react'
 
 function App() {
   const[count,setCount]=useState(0)
-  const[dark,setDark]=useState(false)
-  const heavy=useMemo(()=>{
-    console.log("heavy");
-    return count*2;
-  },[count])
+  const ref=useRef(0)
+  console.log(ref.current);
+  
   return (
     <>
-      <h1>{count} {heavy} </h1>
-      <button onClick={()=>setCount(count+1)}>+</button>
-      <button onClick={()=>setDark(!dark)}>theme</button>
+    <h1>{count}  {ref.current} </h1>
+    <button onClick={()=>setCount(count+1)} >count</button>
+    <button onClick={()=>ref.current+=1}>ref</button>
     </>
   )
 }
