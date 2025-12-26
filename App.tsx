@@ -1,17 +1,24 @@
-import React,{useState,useRef} from 'react'
+import React,{useReducer} from 'react'
 
 function App() {
-  const[count,setCount]=useState(0)
-  const ref=useRef(0)
-  console.log(ref.current);
-  
+  const[state,dispatch]=useReducer(reducer,{count:0})
   return (
     <>
-    <h1>{count}  {ref.current} </h1>
-    <button onClick={()=>setCount(count+1)} >count</button>
-    <button onClick={()=>ref.current+=1}>ref</button>
+    <h1>{state.count}</h1>
+    <button onClick={()=>dispatch({type:"increment"})}>+</button>
+    <button onClick={()=>dispatch({type:"decrement"})}>-</button>
+    <button onClick={()=>dispatch({type:"reset"})}>0</button>
     </>
   )
 }
 
 export default App
+
+
+const reducer=(state,action)=>{
+    switch(action.type){
+      case "increment": return {count:state.count+1}
+      case "decrement":return {count:state.count-1}
+      case "reset":return {count:0}
+    }
+}
