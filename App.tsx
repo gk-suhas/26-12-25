@@ -1,21 +1,19 @@
-import React,{useCallback,memo,useState} from 'react'
+import React ,{useState,useMemo} from 'react'
 
-const Child=memo(({onClick})=>{
-  console.log("Child rendered");
-  return <button onClick={onClick}>child button</button>
-})
-
-export default function App(){
+function App() {
   const[count,setCount]=useState(0)
-  const handleClick=useCallback(()=>{
-    alert("child button clicked")
+  const[dark,setDark]=useState(false)
+  const heavy=useMemo(()=>{
+    console.log("heavy");
+    return count*2;
   },[count])
-
-  return(
+  return (
     <>
-    <h2>{count}</h2>
-    <button onClick={()=>setCount(count+1)}>+</button>
-    <Child onClick={handleClick} />
+      <h1>{count} {heavy} </h1>
+      <button onClick={()=>setCount(count+1)}>+</button>
+      <button onClick={()=>setDark(!dark)}>theme</button>
     </>
   )
 }
+
+export default App
