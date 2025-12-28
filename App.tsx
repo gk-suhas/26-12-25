@@ -1,26 +1,23 @@
-import { useRef,useImperativeHandle,forwardRef } from "react";
+import { useState } from "react";
 
-const CustomInput=forwardRef((props,ref)=>{
-  const inputRef=useRef()
-  useImperativeHandle(ref,()=>({
-    focus(){
-      inputRef.current.focus()
-    },
-    clear(){
-      inputRef.current.value=""
-    }
-  }))
-  return <input type="text" ref={inputRef} />
-})
+const CustomHooks=()=>{
+  const[count,setCount]=useState(0)
+  const increment=()=>setCount(count+1)
+  const decrement=()=>setCount(count-1)
+  const reset=()=>setCount(0)
+  return {count,decrement,increment,reset}
+}
 
 function App(){
-  const inputRef=useRef()
+  const {count,increment,decrement,reset}=CustomHooks()
   return(
     <>
-    <CustomInput ref={inputRef} />
-    <button onClick={()=>inputRef.current.focus()}>focus</button>
-    <button onClick={()=>inputRef.current.clear()}>clear</button>
+    <h1>{count}</h1>
+    <button onClick={increment}>+</button>
+    <button onClick={decrement}>-</button>
+    <button onClick={reset}>reset</button>
     </>
   )
 }
+
 export default App
